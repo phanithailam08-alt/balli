@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balliiiiii 🖤</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-night: #09070f;
+      --bg-plum: #1b0e24;
+      --bg-wine: #2d142c;
+      --ivory-rose: #faf2f5;
+      --rose-ink: #241320;
+      --rose-muted: #5f4858;
+      --blush-accent: #e7b5ca;
+      --gold-hairline: rgba(245, 214, 178, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--rose-ink);
+      background:
+        radial-gradient(ellipse 90% 58% at 50% -8%, rgba(182, 92, 144, 0.24), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 92%, rgba(124, 58, 118, 0.2), transparent 60%),
+        linear-gradient(165deg, var(--bg-plum) 0%, var(--bg-night) 58%, #07060c 100%);
+      background-attachment: fixed;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle ambient radial glow orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(95px);
+      z-index: 0;
+      will-change: transform, opacity;
+    }
+    .orb-rose {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(244, 168, 202, 0.22), transparent 72%);
+      animation: orbFloatA 12s ease-in-out infinite alternate;
+    }
+    .orb-gold {
+      width: 320px;
+      height: 320px;
+      bottom: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(245, 214, 178, 0.14), transparent 72%);
+      animation: orbFloatB 15s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloatA {
+      0% { transform: translate(-54%, 0) scale(0.96); opacity: 0.45; }
+      100% { transform: translate(-46%, 22px) scale(1.06); opacity: 0.7; }
+    }
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(0.95); opacity: 0.35; }
+      100% { transform: translate(32px, -24px) scale(1.08); opacity: 0.58; }
+    }
+
+    /* Gentle floating particles */
+    .particle {
+      position: fixed;
+      bottom: -36px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation: rise linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes rise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: var(--p-opacity, 0.28);
+      }
+      85% {
+        opacity: var(--p-opacity, 0.22);
+      }
+      100% {
+        transform: translateY(-116vh) translateX(var(--p-drift, 18px)) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Ivory-rose luxury card with soft hairline border */
+    .editorial-card {
+      background: linear-gradient(180deg, #fcf6f8 0%, #f7ebf0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px var(--gold-hairline),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    /* Letter sheet inside the card */
+    .letter-sheet {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(132, 86, 112, 0.18);
+      box-shadow: 0 10px 30px rgba(45, 20, 44, 0.06) inset;
+      max-width: 58ch;
+      margin: 0 auto;
+    }
+
+    .hairline-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(132, 86, 112, 0.28), transparent);
+    }
+
+    /* Page transitions */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+      animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Buttons */
+    .btn-rose {
+      background: linear-gradient(135deg, #2d142c 0%, #4b1f46 100%);
+      color: #fdf5f8;
+      border: 1px solid rgba(245, 214, 178, 0.42);
+      box-shadow: 0 10px 24px rgba(45, 20, 44, 0.24);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(45, 20, 44, 0.34);
+      filter: brightness(1.06);
+    }
+    .btn-rose:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.72);
+      color: #3a1f36;
+      border: 1px solid rgba(58, 31, 54, 0.26);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      border-color: rgba(58, 31, 54, 0.48);
+    }
+    .btn-outline:active {
+      transform: scale(0.97);
+    }
+
+    .btn-rose:focus-visible,
+    .btn-outline:focus-visible {
+      outline: 2px solid #7c3a76;
+      outline-offset: 3px;
+    }
+
+    #burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+  <!-- Ambient radial lighting -->
+  <div class="ambient-orb orb-rose" aria-hidden="true"></div>
+  <div class="ambient-orb orb-gold" aria-hidden="true"></div>
+
+  <!-- Floating heart & sparkle particles -->
+  <div id="particles-layer" aria-hidden="true"></div>
+
+  <!-- Celebratory YES confetti & hearts canvas -->
+  <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Ivory-Rose Editorial Card -->
+  <main id="card-top" class="editorial-card relative z-10 w-full max-w-[680px] rounded-[30px] sm:rounded-[36px] px-6 py-9 sm:px-11 sm:py-12 md:px-14 md:py-14 text-center">
+    <div class="flex items-center justify-center gap-3 mb-7">
+      <span class="h-[1px] w-12 bg-[#3a1f36]/20" aria-hidden="true"></span>
+      <span class="text-[11px] uppercase tracking-[0.28em] text-[#6d4c63] font-medium">For Balli</span>
+      <span class="h-[1px] w-12 bg-[#3a1f36]/20" aria-hidden="true"></span>
+    </div>
+
+    <!-- 1) HOME -->
+    <section id="home" class="page active">
+      <div class="text-2xl sm:text-3xl tracking-[0.22em] mb-3 select-none">🖤 ✨ 🖤</div>
+      <h1 class="font-editorial font-bold text-[#241320] text-5xl sm:text-6xl md:text-7xl leading-none tracking-tight mb-4">
+        Balliiiiii
+      </h1>
+      <p class="font-editorial italic text-[#4d3346] text-2xl sm:text-[28px] mb-9">
+        Do you love me? 🥺🖤
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+        <button
+          type="button"
+          onclick="show('yes')"
+          class="btn-rose rounded-full px-9 py-3.5 sm:py-4 text-base font-semibold tracking-wide cursor-pointer min-w-[146px]"
+        >
+          YES 💗
+        </button>
+        <button
+          type="button"
+          onclick="show('no')"
+          class="btn-outline rounded-full px-9 py-3.5 sm:py-4 text-base font-semibold tracking-wide cursor-pointer min-w-[146px]"
+        >
+          NO 🙈
+        </button>
+      </div>
+    </section>
+
+    <!-- 2) NO -->
+    <section id="no" class="page">
+      <h2 class="font-editorial font-bold text-[#241320] text-3xl sm:text-4xl md:text-5xl leading-tight mb-5">
+        No enduku cheppaavvv? 😭😂
+      </h2>
+      <p class="text-[#3e2839] text-base sm:text-lg leading-8 max-w-md mx-auto mb-9">
+        nv no chepali anukuna aaa naku 🤧. Tinnestaaa ninnu 😒 silent ga velli yes press cheyy poo pandhi kokku 🙂‍↔️🙂‍↔️
+      </p>
+      <button
+        type="button"
+        onclick="show('home')"
+        class="btn-rose rounded-full px-9 py-3.5 text-base font-semibold cursor-pointer"
+      >
+        Try again 💞
+      </button>
+    </section>
+
+    <!-- 3) YES -->
+    <section id="yes" class="page">
+      <h2 class="font-editorial font-bold text-[#241320] text-4xl sm:text-5xl leading-tight mb-5">
+        Yessss! 🥹🖤
+      </h2>
+      <p class="text-[#3e2839] text-base sm:text-lg leading-8 max-w-lg mx-auto mb-9">
+        nv yes cheptavvv ani naku telusu 😁 . Nv yes chepaka pothe vachi mari thanne daanni 😤😤
+      </p>
+      <button
+        type="button"
+        onclick="show('letter')"
+        class="btn-rose rounded-full px-9 py-3.5 sm:py-4 text-base font-semibold cursor-pointer"
+      >
+        Open my letter 💌
+      </button>
+    </section>
+
+    <!-- 4) LETTER -->
+    <section id="letter" class="page">
+      <h2 class="font-editorial font-bold text-[#241320] text-4xl sm:text-5xl leading-tight mb-3">
+        To my Balli 🖤
+      </h2>
+      <p class="text-[#3e2839] text-base sm:text-lg leading-8 max-w-lg mx-auto mb-7">
+        <b>Love u so muchhhh! ❤️</b><br />Nuvvu ante naaku chaala chaala ishtam and special, andarikante ekkuva ayyaavvv. 🥹
+      </p>
+
+      <article class="letter-sheet rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 text-left text-[#2b1827] text-[15.5px] sm:text-[16.5px] leading-[1.9] space-y-5">
+        <p>
+          Nenu appudu anukoledu, nuvvu naaku inthala daggara avuthaavani. Ela connect ayyaano telidu kani chaala connect ayyaanu. Neetho unte chaala baaguntundi; neetho unna prathi saari naa face lo smile miss avvadu. 😊
+        </p>
+        <p>
+          Nenu neeku entha important-o naaku telidu kani nuvvu naaku chaala chaala important. Inthavaraku neeku nachani vidhamga or ninnu hurt chesi unte sorry. Neeku nachanidi cheste cheppu, nenu adi cheyyanu. Kopam vachinappudu silent ga undaku please; 2 days maatlaadakunda asalu undaku 😂
+        </p>
+        <p>
+          Chinna chinna vishayaala kosam ninnu vadulukovaalani ledu. Emaina godava vachina solve chesukundam. 🤝🖤
+        </p>
+        <div class="hairline-rule my-6" aria-hidden="true"></div>
+        <p>
+          Manchiga chaduvuko, settle avvu ani enduku chepthaano ante tarvatha ninnu maa naannaki mana love matter cheppali ante nuvvu manchi position lo undaali. Nuvvu manchi place lo unte maa naanna no chepparu ani naa nammakam. ❤️
+        </p>
+        <p>
+          Nenu ninnu time pass ga asalu anukovatledu. Naaku nuvvu okkadive bangaaram; nene nee gira gira devathani, heart ni, love ni. Inka evaru vadduuuu, sare naaa? 🥰
+        </p>
+        <p>
+          nitho vunna prethi moment chaalaa chala special naku nachidhi 😘😘. Nitho vunnapudu nenu chala chala happy ga vuntaa nenu life long ala happy ga vundali anukuntunaa bangaram . Nv nenu nikosam 1st budhadhi next budhodu chinni house manchi jobs chalu naku inka em vadu nenu em adaganu ❤️‍🩹
+        </p>
+        <div class="hairline-rule my-6" aria-hidden="true"></div>
+        <p>
+          Ni happiness lone kadu preethi situation lo nithone vuntaa 🫳🏻🤗.
+        </p>
+        <p>
+          Ni life lo mi parents, sister brother friends tharvaate nenu vuna naku no prablem kani na place yevariki evakuu naku asalu nachavu naku echina importance inkokalaki estee sare na 😚😚
+        </p>
+        <p>
+          Oct 31st night na nenu nee love ni accept chesinappudu, neetho nenu entha happy ga untaano anukoledu. Ippudu chaala chaala happy ga, lucky ga feel avuthunna. 🥹
+        </p>
+        <p>
+          Ilane 2027 lo inka happy ga, enjoy chesthu, emaina godavalu vachina solve chesukuntu undaalani heart full ga anukuntunna. Not only 2027, upcoming years lo kuda iddaram last varaku ilane undaali. Eppudu naa hand vadhalaku, okay na bangaarammm. 🖤
+        </p>
+        <div class="hairline-rule my-6" aria-hidden="true"></div>
+        <p class="font-editorial italic text-[#3d1c36] text-[19px] sm:text-[21px] leading-[1.8]">
+          I wish you a very very very Happy New Year, nana! 🎆 Upcoming years lo nuvvu anukunnattu jaragaali. Bangaram, love love love love love love you so muchhhhh! 💋🖤
+        </p>
+      </article>
+
+      <p class="font-editorial italic text-[#5f4858] text-lg sm:text-xl mt-7 mb-5">
+        Made with lots of love 🖤 — Thondha
+      </p>
+      <button
+        type="button"
+        onclick="show('home')"
+        class="btn-outline rounded-full px-8 py-3 text-sm sm:text-base font-semibold cursor-pointer"
+      >
+        Back to start
+      </button>
+    </section>
+
+    <div class="mx-auto mt-8 h-[1px] w-12 bg-[#3a1f36]/20" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    // Page switcher with smooth scroll-to-top and YES celebratory burst
+    function show(id) {
+      try {
+        document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+        const next = document.getElementById(id);
+        if (next) next.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (id === 'yes') {
+          launchBurst();
+        }
+      } catch (err) {
+        console.error('Navigation error:', err);
+      }
+    }
+
+    // Subtle floating heart & sparkle particles
+    function initParticles() {
+      const layer = document.getElementById('particles-layer');
+      if (!layer) return;
+      const glyphs = ['♥', '✨', '🖤', '♥', '✨'];
+      const total = 18;
+
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('div');
+        const glyph = glyphs[i % glyphs.length];
+        el.className = 'particle';
+        el.textContent = glyph;
+        el.style.left = `${(Math.random() * 96 + 2).toFixed(1)}vw`;
+        el.style.fontSize = `${glyph === '✨' ? 12 + Math.random() * 8 : 14 + Math.random() * 13}px`;
+        el.style.color = glyph === '✨' ? '#f5d6b2' : '#e7b5ca';
+        el.style.animationDuration = `${11 + Math.random() * 10}s`;
+        el.style.animationDelay = `${(Math.random() * 12).toFixed(2)}s`;
+        el.style.setProperty('--p-drift', `${((Math.random() - 0.5) * 70).toFixed(0)}px`);
+        el.style.setProperty('--p-opacity', (0.16 + Math.random() * 0.22).toFixed(2));
+        layer.appendChild(el);
+      }
+    }
+
+    // Responsive canvas confetti & hearts burst on YES
+    const canvas = document.getElementById('burst-canvas');
+    const ctx = canvas.getContext('2d');
+    let burstItems = [];
+    let rafId = null;
+
+    function fitCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', fitCanvas);
+    fitCanvas();
+
+    function launchBurst() {
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.42;
+      const colors = ['#f7dce8', '#f5d6b2', '#ff8fb8', '#ffffff', '#d89ab8'];
+      const kinds = ['heart', 'sparkle', 'dot'];
+
+      for (let i = 0; i < 80; i++) {
+        const angle = (Math.PI * 2 * i) / 80 + (Math.random() - 0.5) * 0.35;
+        const speed = 3.2 + Math.random() * 8.2;
+        burstItems.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.2,
+          size: 5 + Math.random() * 7.5,
+          color: colors[i % colors.length],
+          kind: kinds[i % kinds.length],
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.01,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14
+        });
+      }
+
+      if (!rafId) tickBurst();
+    }
+
+    function drawHeart(x, y, size, color, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      const s = size * 0.58;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.65);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.45, -s * 0.8, -s * 1.55, 0, -s * 0.5);
+      ctx.bezierCurveTo(s * 0.8, -s * 1.55, s * 1.4, -s * 0.45, 0, s * 0.65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tickBurst() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = burstItems.length - 1; i >= 0; i--) {
+        const p = burstItems[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          burstItems.splice(i, 1);
+          continue;
+        }
+
+        if (p.kind === 'heart') {
+          drawHeart(p.x, p.y, p.size, p.color, p.rot, p.alpha);
+        } else if (p.kind === 'sparkle') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size * 0.5, -1.2, p.size, 2.4);
+          ctx.fillRect(-1.2, -p.size * 0.5, 2.4, p.size);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      if (burstItems.length > 0) {
+        rafId = requestAnimationFrame(tickBurst);
+      } else {
+        rafId = null;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initParticles);
+  </script>
+</body>
+</html>
