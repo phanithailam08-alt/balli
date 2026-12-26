@@ -198,6 +198,55 @@
       pointer-events: none;
       z-index: 40;
     }
+/* Dark theme + bigger readable size */
+body {
+  background: radial-gradient(circle at top, #180c1f 0%, #07050a 55%, #000000 100%) !important;
+  color: #f8eff2 !important;
+  font-size: 17px !important;
+  line-height: 1.75 !important;
+}
+
+.letter-extra, p {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+/* Bigger buttons */
+button {
+  padding: 12px 26px !important;
+  font-size: 1.08rem !important;
+}
+
+/* Neat floating hearts */
+.float-heart {
+  position: fixed;
+  bottom: -24px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.75;
+  animation: heartFloatUp linear forwards;
+}
+
+@keyframes heartFloatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.85; }
+  100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+}
+
+/* Flower burst on YES / NO tap */
+.tap-flower {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  font-size: 24px;
+  animation: flowerPop 1.2s ease-out forwards;
+}
+
+@keyframes flowerPop {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(220deg); opacity: 0; }
+}
+
   </style>
 </head>
 <body class="relative min-h-screen flex items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
@@ -319,6 +368,11 @@
         <p>
           Oct 31st night na nenu nee love ni accept chesinappudu, neetho nenu entha happy ga untaano anukoledu. Ippudu chaala chaala happy ga, lucky ga feel avuthunna. 🥹
         </p>
+<div class="letter-extra">
+  <p>One last think—naku andariki kate ma nana ante chala chala estam. Ma nana mida promise 🫳🏻 ninnu apudu vadalanuuu. Ni place inkokalaki evanuuu, nv naku chala imp, yenta pedda problem vachinaa nithone vuntaa 🤌🏻. Naku nv chalu, inkokalu vaduu ☺️. Emo nitho vunte naku baguntadhi. Ma nana kada naku nachi nattu vuntaa, nitho vunte kuda naku nachi nattu vunta anipistundhi. Nitho eeee 2 months chala happy ga peace ga vunna 😘😘 eee 2 months yela vunanoo alanee life long vundali anukuntunaa 🥹🥹🤌🏻.</p>
+  <p>Nenu sensitive aaaa, koncham kopam godava ithe aaa kasepu yedustaa, silent itha, ante travataa malliii neneee vasta ni kadiki. Nv chala chala chala estam, nv serious ithe na chinni heart thattukoledu 😁🤧🤧 okavela nv kopadhina travata vachi matlaadu plsssssss 🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻🤌🏻</p>
+</div>
+
         <p>
           Ilane 2027 lo inka happy ga, enjoy chesthu, emaina godavalu vachina solve chesukuntu undaalani heart full ga anukuntunna. Not only 2027, upcoming years lo kuda iddaram last varaku ilane undaali. Eppudu naa hand vadhalaku, okay na bangaarammm. 🖤
         </p>
@@ -490,5 +544,45 @@
 
     window.addEventListener('DOMContentLoaded', initParticles);
   </script>
+<script>
+  // Neat floating hearts
+  const heartIcons = ['🖤', '💗', '💖', '🤍', '💕'];
+  setInterval(() => {
+    const h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 14) + 'px';
+    h.style.animationDuration = (6 + Math.random() * 5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 11000);
+  }, 650);
+
+  // Flower burst whenever YES or NO button is tapped
+  const flowers = ['🌸', '🌹', '🌺', '🌷', '💐', '✨'];
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const label = (btn.innerText || '').trim().toUpperCase();
+    if (!label.includes('YES') && !label.includes('NO')) return;
+
+    const x = e.clientX || window.innerWidth / 2;
+    const y = e.clientY || window.innerHeight / 2;
+
+    for (let i = 0; i < 14; i++) {
+      const f = document.createElement('span');
+      f.className = 'tap-flower';
+      f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      f.style.left = x + 'px';
+      f.style.top = y + 'px';
+      const angle = (Math.PI * 2 * i) / 14;
+      const dist = 60 + Math.random() * 90;
+      f.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      f.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 1250);
+    }
+  });
+</script>
 </body>
 </html>
